@@ -6,8 +6,8 @@ const routes = [
   },
   {
     name: "East Zone",
-    status: "Delayed",
-    update: "Loading is taking longer than planned."
+    status: "Ready",
+    update: "Loading completed; ready for dispatch."
   },
   {
     name: "South Zone",
