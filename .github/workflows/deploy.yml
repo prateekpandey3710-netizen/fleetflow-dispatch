@@ -1,0 +1,6 @@
+name: FleetFlow CI CD
+
+"on":
+  push:
+    branches:
+      - main
