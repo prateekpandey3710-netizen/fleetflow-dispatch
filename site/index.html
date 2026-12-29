@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FleetFlow Dispatch Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header>
+      <div>
+        <h1>FleetFlow Dispatch Dashboard</h1>
+        <p>Logistics Operations | Demo Environment</p>
+      </div>
+      <span class="release">Release v1</span>
+    </header>
+
+    <section class="content">
+      <div class="alert">Some routes require attention</div>
+
+      <div class="summary">
+        <div class="ready">1 Ready</div>
+        <div class="delayed">1 Delayed</div>
+        <div class="suspended">1 Suspended</div>
+      </div>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>Dispatch routes</h2>
+          <div>
+            <label for="status-filter">Filter:</label>
+            <select id="status-filter">
+              <option value="All">All statuses</option>
+              <option value="Ready">Ready</option>
+              <option value="Delayed">Delayed</option>
+              <option value="Suspended">Suspended</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Route</th>
+                <th>Status</th>
+                <th>Latest update</th>
+              </tr>
+            </thead>
+            <tbody id="route-list"></tbody>
+          </table>
+        </div>
+        <p id="empty-state" hidden>No routes match this status.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Report a dispatch issue</h2>
+
+        <form id="dispatch-form" novalidate>
+          <div class="form-grid">
+            <div>
+              <label for="route">Route</label>
+              <select id="route" name="route">
+                <option value="">Select a route</option>
+                <option value="North Zone">North Zone</option>
+                <option value="East Zone">East Zone</option>
+                <option value="South Zone">South Zone</option>
+              </select>
+              <p class="error" id="route-error"></p>
+            </div>
+
+            <div>
+              <label for="issue">Issue summary</label>
+              <textarea id="issue" name="issue"
+                placeholder="Describe the issue (10-120 characters)"></textarea>
+              <p class="error" id="issue-error"></p>
+            </div>
+          </div>
+
+          <button type="submit">Submit demo report</button>
+          <p id="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
