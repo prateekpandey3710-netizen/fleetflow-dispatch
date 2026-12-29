@@ -1,6 +1,65 @@
 name: FleetFlow CI CD
 
-"on":
+on:
   push:
     branches:
       - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      SITE_DIR: site
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate required files
+        run: |
+          for file in index.html styles.css app.js; do
+            if [ ! -s "$SITE_DIR/$file" ]; then
+              echo "::error::Missing or empty file: $SITE_DIR/$file"
+              exit 1
+            fi
+          done
+
+      - name: Validate heading
+        run: |
+          grep -q "FleetFlow Dispatch Dashboard" "$SITE_DIR/index.html" || {
+            echo "::error::Dashboard heading missing"
+            exit 1
+          }
+
+      - name: Validate form ID
+        run: |
+          grep -q 'id="dispatch-form"' "$SITE_DIR/index.html" || {
+            echo "::error::Required dispatch-form ID missing"
+            exit 1
+          }
+
+      - name: Check JavaScript syntax
+        run: node --check "$SITE_DIR/app.js"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: validate
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
